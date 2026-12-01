@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subtitld-addon-qwen3-tts"
+version = "26.11.1"
+description = "Subtitld add-on: offline text-to-speech and voice cloning with Qwen3-TTS"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Subtitld", email = "jbopen@gmail.com" }]
+requires-python = ">=3.10"
+
+# No runtime dependencies. Synthesis is audio.cpp, built by
+# tools/build_native.py into build/assets/ and loaded with ctypes; the
+# download uses the standard library.
+dependencies = []
+
+[project.optional-dependencies]
+# torch only to build the native programs against its LibTorch
+# (tools/build_native.py pins the version; install it from the CPU index).
+build = ["pyinstaller>=6.10"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+qwen3-tts-addon = "qwen3_tts_addon.__main__:main"
+
+[tool.setuptools]
+packages = ["qwen3_tts_addon"]
+
+[tool.setuptools.package-data]
+qwen3_tts_addon = ["pins.json", "voice_list.json"]
+
+[tool.pytest.ini_options]
+markers = ["weights: needs the 2.8 GB Qwen3-TTS CustomVoice model, named by QWEN3_TTS_TEST_MODEL (and the Base one by QWEN3_TTS_TEST_BASE_MODEL) (local runs only)"]
+testpaths = ["tests"]

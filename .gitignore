@@ -7,3 +7,10 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+release-staging/
+release-staging-haiku/
+*.zip
+*.zip.sha256
+report.xml
+frozen-report.xml
+.pytest_cache/
